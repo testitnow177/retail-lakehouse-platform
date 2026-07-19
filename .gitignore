@@ -15,5 +15,14 @@ logs/
 # OS
 .DS_Store
 
-# notes
+# Notes
 Z_notes/
+
+# Spark output
+data/bronze/
+data/silver/
+data/gold/
+
+# Spark metadata
+*.crc
+_SUCCESS

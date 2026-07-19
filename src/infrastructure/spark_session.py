@@ -6,7 +6,7 @@ from config.config import(
     SparkConfig,
 )
 
-def get_spark_session():
+def get_spark_session() -> SparkSession:
     """
     Create or return the application's SparkSession.
 

@@ -24,6 +24,7 @@ from config.config import LoggingConfig
 
 
 
+
 def configure_logger() -> None:
     
     """

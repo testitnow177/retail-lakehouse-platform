@@ -84,3 +84,11 @@ class LoggingConfig:
 
 
 
+#------------------------------------------------------------------
+# Dataset configuration
+#-------------------------------------------------------------------
+
+class DatasetConfig:
+    DATASET_NAME = "customers"
+
+    FILE_FORMAT = "csv"

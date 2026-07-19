@@ -1,34 +1,106 @@
-from src.spark_session import get_spark_session
-from src.logger import configure_logger, get_logger
+# Standard Library
+from datetime import date
+
+# Local Application
+from config.config import (
+  PathConfig, DatasetConfig
+)
+from src.infrastructure.logger import (
+    configure_logger,
+    get_logger,
+)
+
+from src.infrastructure.spark_session import get_spark_session
+from src.ingestion.reader import read_data
+from src.writer.writer import write_data
+
+
+
+
+
+
+configure_logger()
+logger = get_logger(__name__)
+
 
 def main():
     """
     Entry point of the Retial Lakehouse ETL application.
     """
-    spark = None
 
-    configure_logger()
-    logger = get_logger(__name__)
+    dataset_name = DatasetConfig.DATASET_NAME
+    ingestion_date = date.today()
+
+    spark = None  
+    
+
+    
 
 
     try:
         spark = get_spark_session()
 
+
         logger.info("Application Started Successfully")
 
-        # Future:
-        # df = read_data(spark)
-        # validated_df = validate(df)
-        # transformed_df = transform(validated_df)
-        # write_data(transformed_df)
-    
-    except Exception :
-        logger.exception("Application execution failed")
+        landing_file = (
+            PathConfig.LANDING_PATH
+            / f"{dataset_name}.csv"
+        )
+
+        bronze_output_path = (
+            PathConfig.BRONZE_PATH
+            / dataset_name
+            / f"ingestion_date={ingestion_date}"
+        )
+
+        # Read
+        df = read_data(
+            spark=spark,
+            file_path=str(landing_file),
+            file_format=DatasetConfig.FILE_FORMAT,
+            header=True,
+            inferSchema=True,
+        )
+
+
+        df.show()
+
+        # write
+        write_data(
+            df=df,
+            output_path=str(bronze_output_path),
+            file_format="parquet",
+            mode="overwrite",
+
+        )
+
+
+
+        logger.info(
+            "Data ingestion completed successfully.")
+
+
+    except Exception:
+        logger.exception("Application execution failed.")
 
     finally:
         if spark:
             spark.stop()
-            logger.info("Spark Session Stopped")
+            logger.info("Spark Session Stopped.")
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
+
+
+
+
+
+
+
+
+
+
+
+
+
