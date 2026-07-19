@@ -12,17 +12,26 @@ logs/
 .vscode/
 .idea/
 
-# OS
+# Operating System
 .DS_Store
 
 # Notes
 Z_notes/
 
-# Spark output
+# Spark Output
 data/bronze/
 data/silver/
 data/gold/
 
-# Spark metadata
+# Spark Metadata
 *.crc
 _SUCCESS
+
+# Spark Local Warehouse
+spark-warehouse/
+
+# Temporary Files
+*.tmp
+
+# Vim Swap Files
+*.swp

@@ -13,7 +13,8 @@ from src.infrastructure.logger import (
 from src.infrastructure.spark_session import get_spark_session
 from src.ingestion.reader import read_data
 from src.writer.writer import write_data
-
+from src.validation.validator import validate_file
+from src.validation.schema_validator import validate_schema
 
 
 
@@ -48,6 +49,14 @@ def main():
             / f"{dataset_name}.csv"
         )
 
+        # Validate input file before reading
+        validate_file(
+            file_path=str(landing_file)
+            
+        )
+
+
+
         bronze_output_path = (
             PathConfig.BRONZE_PATH
             / dataset_name
@@ -63,6 +72,10 @@ def main():
             inferSchema=True,
         )
 
+        validate_schema(
+            df=df,
+            expected_columns=DatasetConfig.EXPECTED_COLUMNS,
+        )
 
         df.show()
 

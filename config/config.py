@@ -92,3 +92,22 @@ class DatasetConfig:
     DATASET_NAME = "customers"
 
     FILE_FORMAT = "csv"
+
+
+
+
+
+#-------------------------------------------------------------------
+# Dataset configuration
+#-------------------------------------------------------------------
+
+class DatasetConfig:
+    DATASET_NAME = "customers"
+    FILE_FORMAT = "csv"
+
+    EXPECTED_COLUMNS = [
+        "customer_id",
+        "name",
+        "city",
+        "age",
+    ]
