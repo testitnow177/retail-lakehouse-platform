@@ -18,6 +18,7 @@ from src.validation.schema_validator import validate_schema
 from src.validation.data_quality_validator import (
     validate_required_columns,
     validate_duplicates,
+    validate_business_rules,
 )
 
 
@@ -92,6 +93,9 @@ def main():
         )
 
 
+        validate_business_rules(
+            df=df
+        )
         df.show()
 
         # write

@@ -93,3 +93,51 @@ def validate_duplicates(
     logger.info(
         "Duplicate validation passed"
         )
+    
+
+
+
+
+
+def validate_business_rules(
+        df:DataFrame,
+
+) -> None:
+    
+    logger.info(
+        "Started business rule validation."
+        )
+
+
+
+    invalid_age_df = (
+        df.filter(
+            (col("age") < 0) | (col("age") > 120)
+        )
+    )
+
+    invalid_age_count = invalid_age_df.count()
+
+    
+
+    if invalid_age_count > 0:
+
+        invalid_age_df.show(10, truncate=False)
+
+        logger.error(
+        "Found %d record(s) with invalid age values.",
+        invalid_age_count,
+        )
+
+
+
+        raise ValueError(
+            f"Business rule validation failed. "   
+            f"Found {invalid_age_count} record(s) with invalid age values."        
+        )
+    
+
+
+    logger.info(
+        "Business rule validation passed."
+    )
