@@ -111,3 +111,8 @@ class DatasetConfig:
         "city",
         "age",
     ]
+
+    REQUIRED_COLUMNS = [
+        "customer_id",
+        "name"
+    ]

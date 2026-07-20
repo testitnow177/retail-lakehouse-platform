@@ -15,7 +15,7 @@ from src.ingestion.reader import read_data
 from src.writer.writer import write_data
 from src.validation.validator import validate_file
 from src.validation.schema_validator import validate_schema
-
+from src.validation.data_quality_validator import validate_required_columns
 
 
 
@@ -75,6 +75,11 @@ def main():
         validate_schema(
             df=df,
             expected_columns=DatasetConfig.EXPECTED_COLUMNS,
+        )
+
+        validate_required_columns(
+            df=df,
+            required_columns=DatasetConfig.REQUIRED_COLUMNS,
         )
 
         df.show()
