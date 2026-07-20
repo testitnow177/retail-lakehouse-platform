@@ -15,7 +15,10 @@ from src.ingestion.reader import read_data
 from src.writer.writer import write_data
 from src.validation.validator import validate_file
 from src.validation.schema_validator import validate_schema
-from src.validation.data_quality_validator import validate_required_columns
+from src.validation.data_quality_validator import (
+    validate_required_columns,
+    validate_duplicates,
+)
 
 
 
@@ -81,6 +84,13 @@ def main():
             df=df,
             required_columns=DatasetConfig.REQUIRED_COLUMNS,
         )
+
+
+        validate_duplicates(
+            df=df,
+            unique_columns=DatasetConfig.UNIQUE_COLUMNS,
+        )
+
 
         df.show()
 

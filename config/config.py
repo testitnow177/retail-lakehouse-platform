@@ -116,3 +116,7 @@ class DatasetConfig:
         "customer_id",
         "name"
     ]
+
+    UNIQUE_COLUMNS = [
+        "customer_id",
+    ]

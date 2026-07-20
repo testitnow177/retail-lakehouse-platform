@@ -22,6 +22,8 @@ def validate_required_columns(
         ValueError:
          If any required column contans null values.
     """
+
+
     logger.info(
         "Started required column validation."
     )
@@ -51,4 +53,43 @@ def validate_required_columns(
         "Required column validation passed."
     )
 
-  
+
+
+
+
+def validate_duplicates(
+        df: DataFrame,
+        unique_columns: list[str],
+) -> None:
+
+
+    logger.info(
+        "Started duplication validation"
+    )
+
+    duplicate_df = (
+        df.groupBy(unique_columns) \
+                    .count() \
+                    .filter(col("count")>1)
+
+    )
+    duplicate_count = duplicate_df.count()
+
+    if duplicate_count > 0:
+        
+        duplicate_df.show(10, truncate = False)
+        
+        logger.error(
+            "Found %d duplicate record(s) based on unique columns: %s",
+            duplicate_count,
+            unique_columns,
+        )
+                
+        raise ValueError(
+            f"Duplicate records found for unique columns: {unique_columns}. "
+            f"Total duplicate groups: {duplicate_count}."
+        )
+
+    logger.info(
+        "Duplicate validation passed"
+        )
