@@ -1,57 +1,66 @@
+from pyspark.sql.functions import lit
 from pyspark.sql import DataFrame
 from pyspark.sql.functions import col
+
+
 from src.infrastructure.logger import get_logger
 
+
+
+
 logger = get_logger(__name__)
+
+
+
 
 
 def validate_required_columns(
         df: DataFrame,
         required_columns: list[str],
-) -> None:
-    
-    """
-    Validate that required columns to not contain null values.
+) -> DataFrame:
 
-    Args:
-        df: Input spark DataFrame.
-        required_columns: List of columns that must not contain null values.
-
-
-    Raies:
-        ValueError:
-         If any required column contans null values.
-    """
 
 
     logger.info(
         "Started required column validation."
     )
 
-    for column_name  in required_columns:
-        logger.info("Checking column: %s", 
-                    column_name,)
 
-        null_count =(
+
+    all_invalid_df = None
+
+    for column_name in required_columns:
+
+        logger.info(
+            "Checking column: %s",
+            column_name,
+        )
+
+        invalid_null_df = (
             df.filter(
                 col(column_name).isNull()
-            ).count()
-        )
-
-        if null_count > 0:
-            logger.error(
-                "Column '%s' contains %d null values.",
-                column_name,
-                null_count,
-        )
-
-            raise ValueError(
-                f"Required column '{column_name}' contains {null_count} null values."
             )
-    
+            .withColumn(
+                "validation_type",
+                lit("REQUIRED_COLUMN")
+            )
+            .withColumn(
+                "validation_reason",
+                lit(f"Column '{column_name}' contains NULL")
+            )
+        )
+
+        if all_invalid_df is None:
+            all_invalid_df = invalid_null_df
+        else:
+            all_invalid_df = all_invalid_df.unionByName(invalid_null_df)
+
     logger.info(
-        "Required column validation passed."
+        "Required column validation completed."
     )
+
+    return all_invalid_df
+
 
 
 
@@ -60,40 +69,49 @@ def validate_required_columns(
 def validate_duplicates(
         df: DataFrame,
         unique_columns: list[str],
-) -> None:
-
+) -> DataFrame:
 
     logger.info(
-        "Started duplication validation"
+        "Started duplicate validation."
     )
 
+
+
+
+    # Step 1: Find duplicate keys
+    duplicate_keys_df = (
+        df.groupBy(unique_columns)
+          .count()
+          .filter(col("count") > 1)
+          .drop("count")
+    )      
+
+    # Step 2: Get complete duplicate records
     duplicate_df = (
-        df.groupBy(unique_columns) \
-                    .count() \
-                    .filter(col("count")>1)
+        df.join(
+            duplicate_keys_df,
+            on=unique_columns,
+            how="inner"
+        )
+            
 
+        .withColumn(
+            "validation_type",
+            lit("DUPLICATE")
+        )
+        .withColumn(
+            "validation_reason",
+            lit(f"Duplicate record based on column(s): {', '.join(unique_columns)}"
+        )
     )
-    duplicate_count = duplicate_df.count()
-
-    if duplicate_count > 0:
-        
-        duplicate_df.show(10, truncate = False)
-        
-        logger.error(
-            "Found %d duplicate record(s) based on unique columns: %s",
-            duplicate_count,
-            unique_columns,
-        )
-                
-        raise ValueError(
-            f"Duplicate records found for unique columns: {unique_columns}. "
-            f"Total duplicate groups: {duplicate_count}."
-        )
+    )
 
     logger.info(
-        "Duplicate validation passed"
-        )
-    
+        "Duplicate validation completed."
+    )
+
+    return duplicate_df
+
 
 
 
@@ -102,7 +120,7 @@ def validate_duplicates(
 def validate_business_rules(
         df:DataFrame,
 
-) -> None:
+) -> DataFrame:
     
     logger.info(
         "Started business rule validation."
@@ -110,34 +128,24 @@ def validate_business_rules(
 
 
 
-    invalid_age_df = (
+    invalid_records_df = (
         df.filter(
-            (col("age") < 0) | (col("age") > 120)
+            (col("age") < 0) |
+            (col("age") > 120)
+        )
+        .withColumn(
+            "validation_type",
+            lit("BUSINESS_RULE")
+        )
+
+        .withColumn(
+            "validation_reason",
+            lit("Invalid age (must be between 0 and 120)")
         )
     )
 
-    invalid_age_count = invalid_age_df.count()
 
-    
+    logger.info("Business rule validation completed.")
 
-    if invalid_age_count > 0:
-
-        invalid_age_df.show(10, truncate=False)
-
-        logger.error(
-        "Found %d record(s) with invalid age values.",
-        invalid_age_count,
-        )
-
-
-
-        raise ValueError(
-            f"Business rule validation failed. "   
-            f"Found {invalid_age_count} record(s) with invalid age values."        
-        )
-    
-
-
-    logger.info(
-        "Business rule validation passed."
-    )
+    return invalid_records_df
+      
