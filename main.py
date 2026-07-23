@@ -22,11 +22,9 @@ from src.ingestion.reader import read_data
 from src.writer.writer import write_data
 from src.validation.validator import validate_file
 from src.validation.schema_validator import validate_schema
-from src.validation.data_quality_validator import (
-    validate_required_columns,
-    validate_duplicates,
-    validate_business_rules,
-)
+from src.validation.validation_engine import run_validation
+
+
 
 
 
@@ -99,73 +97,17 @@ def main():
             expected_columns=DatasetConfig.EXPECTED_COLUMNS,
         )
 
-        # Validate required columns
-        invalid_required_df = validate_required_columns(
-            df=df,
-            required_columns=DatasetConfig.REQUIRED_COLUMNS,
-        )
-
-        # Validate duplicate records
-        invalid_duplicate_df = validate_duplicates(
-            df=df,
-            unique_columns=DatasetConfig.UNIQUE_COLUMNS,
-        )
-
-        # Validate business rule
-        invalid_business_df = validate_business_rules(
-            df=df
-        )
-
-        # Combined all invalid records
-        all_invalid_df = (
-            invalid_required_df
-            .unionByName(invalid_duplicate_df)
-            .unionByName(invalid_business_df)
-        )
+    
 
 
+        # Run validation engine
+        valid_df, reject_df = run_validation(df)
 
+        logger.info("Original records: %s", df.count())
+        # logger.info("Invalid records before groupBy: %s", all_invalid_df.count())
+        logger.info("Rejected records after groupBy: %s", reject_df.count())
+        logger.info("Valid records: %s", valid_df.count())
 
-        # Prepare reject records
-        reject_df = (
-            all_invalid_df
-            .groupBy("customer_id")
-            .agg(
-                first("name").alias("name"),
-                first("city").alias("city"),
-                first("age").alias("age"),
-                collect_set("validation_type").alias("validation_type"),
-                collect_set("validation_reason").alias("validation_reason")
-            )        
-        )
-        # Convert validation arrays to strings
-        reject_df = (
-            reject_df
-            .withColumn(
-                "validation_type",
-                concat_ws(", ", col("validation_type"))
-            )
-            .withColumn(
-                "validation_reason",
-                concat_ws(", ", col("validation_reason"))
-            )
-        )
-
-
-        #Extract valid records
-        valid_df = (
-            df.join(
-                reject_df.select("customer_id"),
-                on="customer_id",
-                how="left_anti",
-            )
-        )
-
-
-
-        # Cache DataFrames
-        valid_df.cache()
-        reject_df.cache()
 
 
         #Pipeline metircs
@@ -218,7 +160,6 @@ def main():
 
 if __name__=="__main__":
     main()
-
 
 
 
