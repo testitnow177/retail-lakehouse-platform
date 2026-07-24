@@ -1,11 +1,6 @@
 customer_id,name,city,age
-1,Ajay,Delhi,25
-2,Ravi,Pune,150
-2,Ravi,Pune,150
-2,Ravi,Pune,150
-3,,Mumbai,30
-4,Aman,,28
-5,,,35
-6,Neha,Noida,29
-7,Karan,Delhi,-5
-8,Priya,Mumbai,26
+1,Ajay,Delhi,30
+1,Ajay,Delhi,30
+2,,Mumbai,25
+3,Rahul,Pune,-5
+4,Priya,Bangalore,28

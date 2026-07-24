@@ -1,13 +1,5 @@
 # Standard Library
 from datetime import date
-from pyspark.sql.functions import (
-    col,
-    lit,
-    collect_set,
-    concat_ws,
-    first,
-)
-
 
 # Local Application
 from config.config import (
@@ -23,6 +15,7 @@ from src.writer.writer import write_data
 from src.validation.validator import validate_file
 from src.validation.schema_validator import validate_schema
 from src.validation.validation_engine import run_validation
+from src.silver.silver_pipeline import run_silver_pipeline
 
 
 
@@ -35,7 +28,7 @@ logger = get_logger(__name__)
 
 def main():
     """
-    Entry point of the Retial Lakehouse ETL application.
+    Entry point of the Retail Lakehouse ETL application.
     """
 
     dataset_name = DatasetConfig.DATASET_NAME
@@ -73,6 +66,16 @@ def main():
         )
 
 
+        silver_output_path = (
+            PathConfig.SILVER_PATH
+            / dataset_name
+            / f"ingestion_date={ingestion_date}"
+        )
+
+
+
+
+        
         reject_output_path = (
             PathConfig.REJECT_PATH
             / dataset_name
@@ -99,19 +102,15 @@ def main():
 
     
 
-
+        total_records = df.count()
         # Run validation engine
         valid_df, reject_df = run_validation(df)
 
-        logger.info("Original records: %s", df.count())
-        # logger.info("Invalid records before groupBy: %s", all_invalid_df.count())
-        logger.info("Rejected records after groupBy: %s", reject_df.count())
-        logger.info("Valid records: %s", valid_df.count())
-
+    
 
 
         #Pipeline metircs
-        total_records = df.count()
+       
         valid_records = valid_df.count()
         rejected_records = reject_df.count()
 
@@ -139,12 +138,17 @@ def main():
             mode="overwrite",
         )
 
+        silver_df = run_silver_pipeline(valid_df)
 
-        # Release cache
-        valid_df.unpersist()
-        reject_df.unpersist()
+        write_data(
+        df=silver_df,
+        output_path=str(silver_output_path),
+        file_format="parquet",
+        mode="overwrite",
+         )
 
-
+        
+        
 
         logger.info(
             "Data ingestion completed successfully.")
@@ -152,6 +156,7 @@ def main():
 
     except Exception:
         logger.exception("Application execution failed.")
+        raise
 
     finally:
         if spark:

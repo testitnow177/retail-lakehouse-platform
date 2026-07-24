@@ -84,16 +84,6 @@ class LoggingConfig:
 
 
 
-#------------------------------------------------------------------
-# Dataset configuration
-#-------------------------------------------------------------------
-
-class DatasetConfig:
-    DATASET_NAME = "customers"
-
-    FILE_FORMAT = "csv"
-
-
 
 
 
@@ -103,6 +93,7 @@ class DatasetConfig:
 
 class DatasetConfig:
     DATASET_NAME = "customers"
+
     FILE_FORMAT = "csv"
 
     EXPECTED_COLUMNS = [
@@ -120,3 +111,13 @@ class DatasetConfig:
     UNIQUE_COLUMNS = [
         "customer_id",
     ]
+
+    STANDARDIZE_COLUMNS = [
+        "name",
+        "city",
+    ]
+
+    CAST_COLUMNS ={
+        "customer_id": "int",
+                "age": "int",
+    }
