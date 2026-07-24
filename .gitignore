@@ -1,12 +1,17 @@
 # Virtual Environment
 venv/
+.venv/
+env/
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
 
 # Logs
 logs/
+*.log
 
 # IDE
 .vscode/
@@ -14,24 +19,23 @@ logs/
 
 # Operating System
 .DS_Store
+Thumbs.db
 
 # Notes
 Z_notes/
 
-# Spark Output
+# Spark Output (Generated Data)
 data/bronze/
 data/silver/
 data/gold/
+data/reject/
 
 # Spark Metadata
 *.crc
 _SUCCESS
-
-# Spark Local Warehouse
 spark-warehouse/
+metastore_db/
 
 # Temporary Files
 *.tmp
-
-# Vim Swap Files
 *.swp

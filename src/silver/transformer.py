@@ -35,9 +35,13 @@ def trim_string_columns(df):
 
 
 def standardize_columns(df, columns):
+
+    
+    logger.info("Starting standardization of configured columns.")
+
     for column in columns:
 
-        logger.info("Starting standardization of configured columns.")
+        
         
         df = df.withColumn(
                 column,

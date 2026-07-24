@@ -16,7 +16,7 @@ from src.validation.validator import validate_file
 from src.validation.schema_validator import validate_schema
 from src.validation.validation_engine import run_validation
 from src.silver.silver_pipeline import run_silver_pipeline
-
+from src.gold.gold_pipeline import run_gold_pipeline
 
 
 
@@ -72,7 +72,11 @@ def main():
             / f"ingestion_date={ingestion_date}"
         )
 
-
+        gold_output_path= (
+            PathConfig.GOLD_PATH
+            / "city_summary"
+            /f"ingestion_date={ingestion_date}"
+        )
 
 
         
@@ -103,6 +107,8 @@ def main():
     
 
         total_records = df.count()
+
+
         # Run validation engine
         valid_df, reject_df = run_validation(df)
 
@@ -147,8 +153,17 @@ def main():
         mode="overwrite",
          )
 
+        gold_df = run_gold_pipeline(silver_df)
         
-        
+        write_data(
+            df=gold_df,
+            output_path=str(gold_output_path),
+            file_format="parquet",
+            mode="overwrite",
+        )
+
+
+
 
         logger.info(
             "Data ingestion completed successfully.")

@@ -54,7 +54,7 @@ def run_validation(df):
         )
     )
     logger.info(
-        "Invalid records before gropuing: %s",
+        "Invalid records before grouping: %s",
         all_invalid_df.count()
     )
     

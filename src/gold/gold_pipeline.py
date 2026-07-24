@@ -1,0 +1,29 @@
+from src.infrastructure.logger import get_logger
+from pyspark.sql import DataFrame
+from src.gold.aggregator import build_city_summary
+
+logger = get_logger(__name__)
+
+
+
+def run_gold_pipeline(df: DataFrame) -> DataFrame:
+    logger.info(
+        "Starting Gold layer pipeline"
+    )
+
+    try:
+        gold_df = build_city_summary(df)
+
+        logger.info(
+            "Gold layer pipeline completed successfully"
+        )
+
+        return gold_df
+    
+    except Exception:
+
+        logger.exception(
+            "Gold layer pipeline failed"
+        )
+        raise
+    
