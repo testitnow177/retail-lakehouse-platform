@@ -1,6 +1,6 @@
 # Retail Lakehouse ETL Platform
 
-A production-inspired ETL pipeline built using **Python** and **PySpark** that ingests customer data, performs validation and data quality checks, transforms records through **Bronze**, **Silver**, and **Gold** layers, and generates business-ready analytical datasets with centralized logging and pipeline execution monitoring.
+A production-inspired Retail Lakehouse ETL pipeline built using **Python** and **PySpark** following the **Medallion Architecture (Bronze, Silver, and Gold)**. The pipeline ingests customer data, performs schema and data quality validations, transforms records into analytics-ready datasets, and includes centralized logging and pipeline execution monitoring to simulate production-grade Data Engineering practices.
 
 ---
 
