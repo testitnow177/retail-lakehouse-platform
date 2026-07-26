@@ -32,6 +32,9 @@ def run_gold_pipeline(df: DataFrame) -> DataFrame:
             "Gold layer pipeline completed successfully"
         )
 
+        logger.info("\n========== Gold Layer Output ==========\n")
+        gold_df.show(truncate=False)
+
         return gold_df
     
     except Exception:
