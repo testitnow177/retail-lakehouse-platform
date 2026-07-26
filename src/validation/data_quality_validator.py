@@ -1,17 +1,14 @@
-from pyspark.sql.functions import lit
 from pyspark.sql import DataFrame
-from pyspark.sql.functions import col
+from pyspark.sql.functions import (
+    col,
+    lit,
+)
 
 
 from src.infrastructure.logger import get_logger
 
 
-
-
 logger = get_logger(__name__)
-
-
-
 
 
 def validate_required_columns(
@@ -64,17 +61,23 @@ def validate_required_columns(
 
 
 
-
-
 def validate_duplicates(
-        df: DataFrame,
-        unique_columns: list[str],
+    df: DataFrame,
+    unique_columns: list[str],
 ) -> DataFrame:
+    """
+    Identify duplicate records based on the configured
+    unique columns.
+
+    Returns:
+        DataFrame containing duplicate records with
+        validation metadata.
+    """
+
 
     logger.info(
         "Started duplicate validation."
     )
-
 
 
 
@@ -115,11 +118,8 @@ def validate_duplicates(
 
 
 
-
-
 def validate_business_rules(
-        df:DataFrame,
-
+        df: DataFrame,
 ) -> DataFrame:
     
     logger.info(

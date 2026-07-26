@@ -35,8 +35,8 @@ def validate_schema(
         )
 
         raise ValueError(
-            f"Schema validation failed."
-            f"Expected columns: {expected_columns}."
+            f"Schema validation failed. "
+            f"Expected columns: {expected_columns}. "
             f"Actual columns: {actual_columns}."
         )
     logger.info("Schema validation passed.")

@@ -1,6 +1,101 @@
 customer_id,name,city,age
-1,Ajay,Delhi,30
-1,Ajay,Delhi,30
-2,,Mumbai,25
-3,Rahul,Pune,-5
-4,Priya,Bangalore,28
+C001,John Doe,New York,32
+C002,Jane Smith,Los Angeles,28
+C003,Bob Johnson,Chicago,45
+C004,Alice Williams,Houston,52
+C005,Charlie Brown,Phoenix,19
+C006,Emma Davis,Philadelphia,37
+C007,Frank Miller,San Antonio,41
+C008,Grace Wilson,San Diego,66
+C009,Henry Moore,Dallas,23
+C010,Ivy Taylor,Austin,29
+C011,Jack Anderson,Jacksonville,34
+C012,Kate Thomas,Fort Worth,48
+C013,Leo Martinez,Columbus,55
+C014,Mia Garcia,Charlotte,31
+C015,Noah Robinson,San Francisco,27
+C016,Olivia Clark,Indianapolis,44
+C017,Peter Rodriguez,Seattle,38
+C018,Quinn Lewis,Denver,58
+C019,Rachel Lee,Washington DC,25
+C020,Samuel Walker,Boston,63
+C021,Invalid Age String,Chicago,invalid_age
+C022,Special"Comma,Name,Test"City,31
+C023,Dup Name One,Chicago,29
+C024,Dup Name One,Los Angeles,34
+C025,Zero Age Test,New York,0
+C026,Max Age Test,San Francisco,120
+C027,Empty City Test,,35
+C028,Missing Age Column,Seattle,
+C029,Extra Column,Portland,42
+C030,Unicode Tokyo,东京,28
+C031,Negative Age,Chicago,-5
+C032,Float Age,New York,25.5
+C033,Null Name Test,,Boston,45
+C034,Numeric City Test,12345,30
+C035,Very Long Name Test,JohnathanChristopherMichaelWilliams,San Diego,40
+C036,Very Long City Test,San Francisco Bay Area California,35
+C037,Empty String Age,New York,""
+C038,White Space Name, John Smith ,Chicago,33
+C039,White Space City, New York ,Los Angeles,29
+C040,White Space Age, 29,San Francisco,29
+C041,Special Chars Name,J@hn D@e,Seattle,41
+C042,Special Chars City,S@n Fr@ncisco,45
+C043,Email Name,test@example.com,Denver,38
+C044,URL City,https://example.com,Chicago,36
+C045,Multiple Commas,"Smith, John, Jr.",Boston,52
+C046,Quoted Name,"""John"" Doe",New York,47
+C047,Quoted City,"""New York""",Los Angeles,29
+C048,Nested Quotes,"""""John""""",Chicago,31
+C049,Semicolon Name;Test,Austin,34
+C050,Hash#Name,Portland,26
+C051,Ampersand Name&Test,Seattle,44
+C052,Percent Name%Test,Denver,28
+C053,Underscore_Name_Test,San Diego,51
+C054,Plus+Name,Los Angeles,37
+C055,Equal=Name,San Francisco,42
+C056,Asterisk*Name,Boston,29
+C057,Slash/Name,Chicago,33
+C058,Backslash\Name,Houston,44
+C059,Colon:Name,Philadelphia,31
+C060,Semicolon;Name,Phoenix,26
+C061,LessThan<Name,San Antonio,39
+C062,GreaterThan>Name,Dallas,45
+C063,Question?Name,Austin,34
+C064,Bracket[Name,Portland,42
+C065,Brace{Name,Seattle,27
+C066,Pipe|Name,Denver,38
+C067,Tilde~Name,Washington DC,46
+C068,Grave`Name,Charlotte,52
+C069,Caret^Name,Jacksonville,29
+C070,Apostrophe'Name,Fort Worth,35
+C071,DoubleQuote"Name,Columbus,41
+C072,Newline Name,San Diego,33
+C073,BackspaceName,Los Angeles,47
+C074,FormFeed Name,San Francisco,39
+C075,TabName,Chicago,28
+C076,Age 150 Test,New York,150
+C077,Age 151 Test,Boston,151
+C078,Age Negative 10 Test,Denver,-10
+C079,Age Negative 100 Test,Seattle,-100
+C080,Age Max 130 Test,Portland,130
+C081,City Numeric 0 Test,0,35
+C082,City Empty Quoted,"",Los Angeles,42
+C083,Name Empty Quoted,"",Chicago,31
+C084,Age Empty Quoted,"",San Francisco,44
+C085,Duplicate C001 Duplicate,New York,32
+C086,Duplicate C001 Another,New York,33
+C087,Alphanumeric Name,A1B2C3D4,Seattle,45
+C088,Alphanumeric City,NYC123,Denver,38
+C089,Chinese Name,张三,San Diego,29
+C090,Japanese Name,田中太郎,Los Angeles,41
+C091,Korean Name,김철수,San Francisco,36
+C092,Russian Name,Иван Петров,Boston,44
+C093,Arabic Name,محمد أحمد,Chicago,33
+C094,Spanish Name,Maria García,Houston,47
+C095,French Name,Jean Dupont,Philadelphia,31
+C096,German Name,Hans Müller,Phoenix,40
+C097,Italian Name,Mario Rossi,San Antonio,52
+C098,Portuguese Name,João Silva,Dallas,38
+C099,Very Long Age 999,New York,999
+C100,Age Negative Decimal,-10.5,Los Angeles,25

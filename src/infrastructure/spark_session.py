@@ -22,5 +22,5 @@ def get_spark_session() -> SparkSession:
             SparkConfig.SHUFFLE_PARTITIONS
         )
         .getOrCreate()
-)
+        )
     return spark

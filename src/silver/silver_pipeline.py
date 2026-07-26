@@ -1,3 +1,4 @@
+from pyspark.sql import DataFrame
 from  src.infrastructure.logger import get_logger
 from src.silver.transformer import ( 
     trim_string_columns,
@@ -11,12 +12,24 @@ from config.config import DatasetConfig
 
 logger = get_logger(__name__)
 
-def run_silver_pipeline(df):
+def run_silver_pipeline(
+        df: DataFrame,
+        )-> DataFrame:
+
+
+    """
+    Run all Silver layer transformations.
+
+    Args:
+        df: Bronze DataFrame.
+
+    Returns:
+        Transformed Silver DataFrame.
+    """
 
     logger.info(
         "Starting Silver layer transformations."
     )
-
 
 
     try:
@@ -30,13 +43,13 @@ def run_silver_pipeline(df):
         # Standardize configured string columns
         df = standardize_columns(
             df,
-              DatasetConfig.STANDARDIZE_COLUMNS)
+            DatasetConfig.STANDARDIZE_COLUMNS)
 
 
         # Cast configured columns
         df = cast_columns(
             df,
-              DatasetConfig.CAST_COLUMNS
+            DatasetConfig.CAST_COLUMNS
               )
 
         # Add metadata columns

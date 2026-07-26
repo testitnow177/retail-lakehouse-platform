@@ -11,16 +11,24 @@ from src.validation.data_quality_validator import (
     validate_duplicates,
     validate_business_rules,
 )
-from src.infrastructure.logger import (
-    configure_logger,
-    get_logger,
-)
+from src.infrastructure.logger import get_logger
+from pyspark.sql import DataFrame
+
+
+
 logger = get_logger(__name__)
 
-def run_validation(df):
+def run_validation(
+        df: DataFrame,
+        )-> tuple[DataFrame, DataFrame]:
+
     """
-    Run all data validations and return
-    valid and rejected records.
+    Run all validation checks and split records into
+    valid and rejected DataFrames.
+
+    Returns:
+        tuple[DataFrame, DataFrame]:
+            (valid_df, reject_df)
     """
 
     required_column_invalid_df = validate_required_columns(

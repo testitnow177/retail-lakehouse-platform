@@ -52,7 +52,7 @@ def read_data(
 
     try: 
         logger.info(
-            "Reading %s file from %s ",
+            "Reading %s file from %s",
             file_format,
             file_path,
         )

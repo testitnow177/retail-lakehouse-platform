@@ -2,7 +2,7 @@
 Data Writer Module
 
 Purpose:
-    Write Spark DataFrame to supported storage formates.
+    Write Spark DataFrame to supported storage formats.
 
 
 Responsibilities:
@@ -10,10 +10,10 @@ Responsibilities:
     - Support multiple output formats
     - Log write operations
 
-This module shoule NOT:
+This module should NOT:
     - Read data
     - Validate data
-    - Transform date
+    - Transform data
     - Apply business rules
 """
 
@@ -63,7 +63,7 @@ def write_data(
         )
     except Exception:
         logger.exception(
-            "failed to write data to %s",
+            "Failed to write data to %s",
             output_path,
         )
         raise

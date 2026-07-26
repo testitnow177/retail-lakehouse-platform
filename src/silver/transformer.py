@@ -1,3 +1,4 @@
+from pyspark.sql import DataFrame
 from pyspark.sql.functions import (
     col,
     trim,
@@ -13,7 +14,15 @@ from  src.infrastructure.logger import get_logger
 logger = get_logger(__name__)
 
 
-def trim_string_columns(df):
+def trim_string_columns(
+    df: DataFrame,
+) -> DataFrame:
+
+    """
+    Trim leading and trailing whitespace from
+    all string columns.
+    """
+
 
     logger.info("Starting trim operation on the string columns.")
    
@@ -34,13 +43,20 @@ def trim_string_columns(df):
 
 
 
-def standardize_columns(df, columns):
+def standardize_columns(
+    df: DataFrame,
+    columns: list[str],
+) -> DataFrame:
 
-    
+
     logger.info("Starting standardization of configured columns.")
 
     for column in columns:
 
+        logger.info(
+            "Standardizing column: %s",
+            column,
+        )
         
         
         df = df.withColumn(
@@ -54,14 +70,17 @@ def standardize_columns(df, columns):
 
 
 
-def cast_columns(df, my_dict):
+def cast_columns(
+    df: DataFrame,
+    cast_columns_map: dict[str, str],
+) -> DataFrame:
 
     logger.info("Starting data type casting.")
 
-    for column, data_type in my_dict.items():
+    for column, data_type in cast_columns_map.items():
 
         logger.info(
-            "Casting columns %s to %s",
+            "Casting column %s to %s",
             column,
             data_type
         )
@@ -72,14 +91,16 @@ def cast_columns(df, my_dict):
             col(column).cast(data_type)
         )
 
-    logger.info("Complete data type casting")
+    logger.info("Completed data type casting")
 
     return df
 
 
 
 
-def add_metadata(df):
+def add_metadata(
+    df: DataFrame,
+) -> DataFrame:
 
     logger.info("Starting metadata addition.")
 

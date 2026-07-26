@@ -4,13 +4,10 @@ from src.infrastructure.logger import get_logger
 
 
 
-
-
-
 logger = get_logger(__name__)
 
 def validate_file(
-	file_path:str,
+	file_path:	str,
 	expected_extension: str = ".csv",
 ) -> None:
     
@@ -63,7 +60,7 @@ def validate_file(
 
 	if path.suffix.lower() != expected_extension.lower():
 		logger.error(
-			"Unsupported file extesnion: %s",
+			"Unsupported file extension: %s",
 			path.suffix,
 		)
 
@@ -83,7 +80,7 @@ def validate_file(
 			file_path,
 		)
 		raise ValueError(
-			f"Empty file got: {file_path}"
+			f"Input file is empty: {file_path}"
 	)
 
 

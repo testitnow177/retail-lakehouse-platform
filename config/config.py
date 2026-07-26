@@ -39,6 +39,9 @@ class AppConfig:
     APP_VERSION = "1.0.0"
 
 
+    def __new__(cls):
+        raise TypeError("This class cannot be instantiated")
+
 # ----------------------------------------
 # Project Paths
 # ----------------------------------------
@@ -119,5 +122,5 @@ class DatasetConfig:
 
     CAST_COLUMNS ={
         "customer_id": "int",
-                "age": "int",
+        "age": "int",
     }

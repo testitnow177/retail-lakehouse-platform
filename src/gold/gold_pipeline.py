@@ -7,9 +7,23 @@ logger = get_logger(__name__)
 
 
 def run_gold_pipeline(df: DataFrame) -> DataFrame:
+    """
+    Run all Gold layer transformations and aggregations.
+
+    Args:
+        df: Silver DataFrame.
+
+    Returns:
+        Gold DataFrame containing aggregated business metrics.
+    """
+
+
+
     logger.info(
-        "Starting Gold layer pipeline"
+        "Starting Gold layer pipeline."
     )
+
+    
 
     try:
         gold_df = build_city_summary(df)

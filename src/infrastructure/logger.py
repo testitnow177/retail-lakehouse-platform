@@ -18,7 +18,8 @@ This module should NOT:
 """
 
 
-import logging 
+import logging
+
 from config.config import LoggingConfig
 
 
@@ -40,7 +41,12 @@ def configure_logger() -> None:
     console_handler.setFormatter(formatter)
 
 
-    file_handler = logging.FileHandler(LoggingConfig.LOG_FILE)
+    file_handler = logging.FileHandler(
+        LoggingConfig.LOG_FILE,
+        encoding="utf-8",
+        )
+
+    
     file_handler.setFormatter(formatter)
 
     root_logger = logging.getLogger()
