@@ -363,19 +363,35 @@ The Gold layer contains aggregated, analytics-ready data. In this project, custo
 
 ### Sample Gold Layer Output
 
+
 ```text
-========== Gold Layer Output ==========
+============================================================
+Pipeline Summary
+============================================================
 
-+--------------+---------------+-------------+------------------------------------+
-| city         | total_customers | average_age | customer_names                   |
-+--------------+---------------+-------------+------------------------------------+
-| Phoenix      | 2             | 22.5        | Semicolon;name, Charlie Brown      |
-| San Diego    | 3             | 50.0        | Grace Wilson, Newline Name         |
-| Los Angeles  | 4             | 36.5        | Jane Smith, Dup Name One, ...      |
-| NULL         | 5             | 35.0        | Empty City Test, Null Name Test... |
-+--------------+---------------+-------------+------------------------------------+
+Pipeline Name      : Retail Lakehouse ETL Platform
+Run ID             : 20260727_031919
+Status             : SUCCESS
+
+Runtime Information
+------------------------------------------------------------
+Start Time         : 2026-07-27 03:19:19
+End Time           : 2026-07-27 03:19:36
+Execution Time     : 16.14 seconds
+
+Record Metrics
+------------------------------------------------------------
+Source Records     : 100
+Valid Records      : 93
+Rejected Records   : 7
+
+Output Metrics
+------------------------------------------------------------
+Bronze Records     : 93
+Silver Records     : 93
+Gold Records       : 25
+============================================================
 ```
-
 
 
 
@@ -415,6 +431,14 @@ The Gold layer contains aggregated, analytics-ready data. In this project, custo
 - Pipeline Monitoring
 - Git
 - GitHub
+
+
+## GitHub Repository
+
+The Retail Lakehouse ETL Platform is maintained on GitHub with complete source code, project documentation, execution screenshots, and version history.
+
+![GitHub Repository](images/github-repository-home.png)
+
 
 
 
