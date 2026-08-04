@@ -14,7 +14,7 @@ The project also includes centralized logging, runtime monitoring, and execution
 
 ---
 
-## Features
+## Key Highlights
 
 - Modular ETL pipeline architecture
 - Medallion Architecture (Bronze, Silver, Gold)
@@ -73,7 +73,7 @@ The project also includes centralized logging, runtime monitoring, and execution
                       ▼
             Analytics Ready Dataset
 
-──────────────────────────────────────────────────────────────
+
 
           Logging ✓
           Pipeline Metrics ✓
@@ -150,16 +150,16 @@ retail-lakehouse-platform/
 
 ## Technology Stack
 
-| Category | Technologies |
-|----------|--------------|
-| Language | Python |
-| Processing Engine | PySpark |
-| Storage Format | CSV, Parquet |
-| Architecture | Medallion Architecture (Bronze, Silver, Gold) |
-| Data Processing | Batch ETL |
-| Logging | Python Logging |
-| Version Control | Git, GitHub |
-| Development Environment | VS Code, Ubuntu |
+| **Category**              | **Technologies**                          |
+|---------------------------|-------------------------------------------|
+| Language                  | Python                                    |
+| Processing Engine         | PySpark                                   |
+| Storage Format            | CSV, Parquet                              |
+| Architecture              | Medallion Architecture (Bronze, Silver, Gold) |
+| Data Processing           | Batch ETL                                 |
+| Logging                   | Python Logging                            |
+| Version Control           | Git, GitHub                               |
+| Development Environment   | VS Code, Ubuntu                           |
 
 
 
@@ -268,47 +268,29 @@ A structured execution summary is written to the application logs after every pi
 
 
 
+
+
 ## How to Run
 
-### Clone the Repository
-
 ```bash
-git clone https://github.com/testitnow177/retail-lakehouse-platform.git
+git clone ...
 ```
 
-### Navigate to the Project
-
 ```bash
-cd retail-lakehouse-platform
+cd ...
 ```
-
-### Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Virtual Environment
-
-**Linux / macOS**
-
 ```bash
 source venv/bin/activate
 ```
 
-**Windows**
-
-```cmd
-venv\Scripts\activate
-```
-
-### Install Dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
-
-### Run the Pipeline
 
 ```bash
 python main.py
@@ -316,31 +298,34 @@ python main.py
 
 
 
+
+
+
+
+
 ============================================================
-Pipeline Summary
+                 PIPELINE EXECUTION SUMMARY
 ============================================================
 
 Pipeline Name      : Retail Lakehouse ETL Platform
 Run ID             : 20260727_023941
 Status             : SUCCESS
 
-Runtime Information
-------------------------------------------------------------
-Start Time         : 2026-07-27 02:39:41
-End Time           : 2026-07-27 02:39:57
-Execution Time     : 16.09 seconds
+Runtime
+  Start Time       : 2026-07-27 02:39:41
+  End Time         : 2026-07-27 02:39:57
+  Duration         : 16.09 seconds
 
-Record Metrics
-------------------------------------------------------------
-Source Records     : 100
-Valid Records      : 93
-Rejected Records   : 7
+Records
+  Source           : 100
+  Valid            : 93
+  Rejected         : 7
 
-Output Metrics
-------------------------------------------------------------
-Bronze Records     : 93
-Silver Records     : 93
-Gold Records       : 51
+Output
+  Bronze           : 93
+  Silver           : 93
+  Gold             : 51
+
 ============================================================
 
 ![metrics_logs.png](images/metrics_logs.png)
@@ -390,7 +375,7 @@ Output Metrics
 Bronze Records     : 93
 Silver Records     : 93
 Gold Records       : 25
-============================================================
+
 ```
 
 
@@ -414,8 +399,7 @@ Gold Records       : 25
 - Export pipeline metrics to Prometheus or CloudWatch
 
 
-
-## Skills Demonstrated
+## Learning Outcomes
 
 - Python
 - PySpark
@@ -431,13 +415,6 @@ Gold Records       : 25
 - Pipeline Monitoring
 - Git
 - GitHub
-
-
-## GitHub Repository
-
-The Retail Lakehouse ETL Platform is maintained on GitHub with complete source code, project documentation, execution screenshots, and version history.
-
-![GitHub Repository](images/github-repository-home.png)
 
 
 
